@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
+import { uploadDiaryPhoto } from '@/lib/uploadPhoto'
 import { DiaryEntry, MOOD_OPTIONS } from '@/types/diary'
 import { PlushFlower, PearlBead } from '@/components/PlushDecorations'
 
@@ -15,6 +16,9 @@ export default function EntryDetailPage() {
   const [title, setTitle] = useState('')
   const [content, setContent] = useState('')
   const [mood, setMood] = useState('')
+  const [photoUrl, setPhotoUrl] = useState<string | null>(null)
+  const [photoFile, setPhotoFile] = useState<File | null>(null)
+  const [photoPreview, setPhotoPreview] = useState('')
   const [loading, setLoading] = useState(true)
   const [saving, setSaving] = useState(false)
   const [error, setError] = useState('')
@@ -44,6 +48,8 @@ export default function EntryDetailPage() {
         setTitle(loaded.title)
         setContent(loaded.content ?? '')
         setMood(loaded.mood ?? '')
+        setPhotoUrl(loaded.photo_url)
+        setPhotoPreview(loaded.photo_url ?? '')
       }
 
       setLoading(false)
@@ -54,30 +60,63 @@ export default function EntryDetailPage() {
     }
   }, [params.id, router])
 
+  const handlePhotoChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file) return
+    if (photoPreview && photoPreview.startsWith('blob:')) {
+      URL.revokeObjectURL(photoPreview)
+    }
+    setPhotoFile(file)
+    setPhotoPreview(URL.createObjectURL(file))
+  }
+
+  const clearPhoto = () => {
+    if (photoPreview && photoPreview.startsWith('blob:')) {
+      URL.revokeObjectURL(photoPreview)
+    }
+    setPhotoFile(null)
+    setPhotoPreview('')
+    setPhotoUrl(null)
+  }
+
   const handleUpdate = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!entry) return
     setSaving(true)
     setError('')
 
-    const { data, error: updateError } = await supabase
-      .from('entries')
-      .update({
-        title: title.trim(),
-        content: content.trim() || null,
-        mood: mood || null,
-        updated_at: new Date().toISOString(),
-      })
-      .eq('id', entry.id)
-      .select()
-      .single()
+    try {
+      let nextPhotoUrl = photoUrl
+      if (photoFile) {
+        nextPhotoUrl = await uploadDiaryPhoto(entry.user_id, photoFile)
+      }
 
-    if (updateError) {
-      setError(updateError.message)
-      setSaving(false)
-    } else {
-      setEntry(data as DiaryEntry)
+      const { data, error: updateError } = await supabase
+        .from('entries')
+        .update({
+          title: title.trim(),
+          content: content.trim() || null,
+          mood: mood || null,
+          photo_url: nextPhotoUrl,
+          updated_at: new Date().toISOString(),
+        })
+        .eq('id', entry.id)
+        .select()
+        .single()
+
+      if (updateError) {
+        throw new Error(updateError.message)
+      }
+
+      const updated = data as DiaryEntry
+      setEntry(updated)
+      setPhotoUrl(updated.photo_url)
+      setPhotoFile(null)
+      setPhotoPreview(updated.photo_url ?? '')
       setIsEditing(false)
+      setSaving(false)
+    } catch (err: unknown) {
+      setError(err instanceof Error ? err.message : 'Could not update entry.')
       setSaving(false)
     }
   }
@@ -142,6 +181,9 @@ export default function EntryDetailPage() {
                   setTitle(entry.title)
                   setContent(entry.content ?? '')
                   setMood(entry.mood ?? '')
+                  setPhotoFile(null)
+                  setPhotoUrl(entry.photo_url)
+                  setPhotoPreview(entry.photo_url ?? '')
                 }}
                 className="text-sm text-[#7E5D4B] hover:text-[#3B251B] transition"
               >
@@ -223,10 +265,43 @@ export default function EntryDetailPage() {
               <textarea
                 value={content}
                 onChange={(e) => setContent(e.target.value)}
-                rows={12}
+                rows={10}
                 placeholder="Write your thoughts..."
                 className="w-full paper-surface rounded-2xl p-4 sm:p-5 text-[#3B251B] placeholder-[#B69F8E] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#A88267] resize-y"
               />
+
+              <div className="pt-2 border-t border-[#E5D3C2]">
+                <p className="text-xs font-semibold text-[#785A49] mb-2.5">Photo</p>
+                {photoPreview ? (
+                  <div className="relative inline-block">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={photoPreview}
+                      alt="Diary photo preview"
+                      className="w-40 h-40 object-cover rounded-2xl border-2 border-[#D8BFA9] shadow-md"
+                    />
+                    <button
+                      type="button"
+                      onClick={clearPhoto}
+                      title="Remove photo"
+                      className="absolute -top-2 -right-2 w-7 h-7 rounded-full bg-[#6C4B39] text-white text-xs font-bold flex items-center justify-center shadow hover:bg-[#4B3022] transition"
+                    >
+                      ✕
+                    </button>
+                  </div>
+                ) : (
+                  <label className="inline-flex items-center gap-2.5 cursor-pointer bg-[#FAF2E8] hover:bg-[#EFE0CF] border border-[#DFC9B4] text-[#5F4233] text-sm font-medium px-4 py-2.5 rounded-2xl transition">
+                    <span className="text-lg">📷</span>
+                    <span>Attach a photo</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      onChange={handlePhotoChange}
+                      className="hidden"
+                    />
+                  </label>
+                )}
+              </div>
             </form>
           ) : (
             <article className="space-y-5">
@@ -252,6 +327,17 @@ export default function EntryDetailPage() {
                   {entry.title}
                 </h2>
               </div>
+
+              {entry.photo_url && (
+                <div className="paper-surface p-2 rounded-3xl">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={entry.photo_url}
+                    alt={entry.title}
+                    className="w-full max-h-96 object-cover rounded-2xl"
+                  />
+                </div>
+              )}
 
               <div className="paper-surface rounded-2xl p-5 sm:p-6 text-[#3B251B] leading-relaxed whitespace-pre-wrap min-h-[160px]">
                 {entry.content || (

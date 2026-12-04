@@ -245,11 +245,19 @@ export default function DashboardPage() {
                     </div>
                   </div>
 
-                  {/* Subtle decorative flower badge on every 3rd card */}
-                  {idx % 3 === 0 && (
-                    <div className="hidden sm:block opacity-85 shrink-0">
-                      <PlushFlower variant="beige-gingham" size="sm" rotate={10} />
-                    </div>
+                  {entry.photo_url ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={entry.photo_url}
+                      alt={entry.title}
+                      className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl object-cover border border-[#DFC9B4] shadow-sm shrink-0"
+                    />
+                  ) : (
+                    idx % 3 === 0 && (
+                      <div className="hidden sm:block opacity-85 shrink-0">
+                        <PlushFlower variant="beige-gingham" size="sm" rotate={10} />
+                      </div>
+                    )
                   )}
                 </div>
               </Link>
