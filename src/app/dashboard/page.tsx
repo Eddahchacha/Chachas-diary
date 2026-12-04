@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { DiaryEntry, MOOD_OPTIONS } from '@/types/diary'
 import { PlushFlower, PearlBead } from '@/components/PlushDecorations'
+import { InstallAppButton } from '@/components/InstallAppButton'
 
 export default function DashboardPage() {
   const [entries, setEntries] = useState<DiaryEntry[]>([])
@@ -93,10 +94,11 @@ export default function DashboardPage() {
               Chacha&apos;s Diary
             </h1>
           </div>
-          <div className="flex items-center gap-3 shrink-0">
-            <span className="hidden sm:inline text-xs text-[#846452] truncate max-w-[180px]">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
+            <span className="hidden md:inline text-xs text-[#846452] truncate max-w-[160px]">
               {userEmail}
             </span>
+            <InstallAppButton />
             <button
               onClick={handleSignOut}
               className="text-xs sm:text-sm font-medium text-[#6C4B39] hover:text-[#3B251B] bg-[#F2E5D6] hover:bg-[#E8D5C1] border border-[#D4BCA6] px-3 py-1.5 rounded-full transition"
