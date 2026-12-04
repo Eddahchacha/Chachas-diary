@@ -1,26 +1,243 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7efe6;
+  --foreground: #3b251b;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-lora), Georgia, serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f6ede2;
+  color: #3b251b;
+  font-family: var(--font-quicksand), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Main seamless fluffy cream teddy-fur background */
+.bg-cream-fur {
+  background-color: #f6ede2;
+  background-image:
+    linear-gradient(
+      180deg,
+      rgba(252, 248, 243, 0.34) 0%,
+      rgba(246, 236, 224, 0.42) 50%,
+      rgba(242, 229, 214, 0.48) 100%
+    ),
+    url("/textures/cream-fur.jpg");
+  background-repeat: no-repeat, repeat;
+  background-size: 100% 100%, 360px 360px;
+  background-attachment: fixed, scroll;
+}
+
+/* Realistic mocha teddy-bear fur texture */
+.fur-mocha {
+  background-color: #6c4b39;
+  background-image:
+    radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 240, 224, 0.22) 0%,
+      rgba(122, 84, 62, 0.08) 45%,
+      rgba(44, 25, 16, 0.42) 100%
+    ),
+    url("/textures/mocha-fur.jpg");
+  background-size: 100% 100%, 150px 150px;
+  background-position: center, center;
+}
+
+/* Realistic cream faux-fur texture for plush petals & centers */
+.fur-cream {
+  background-color: #f5ebdf;
+  background-image:
+    radial-gradient(
+      circle at 32% 28%,
+      rgba(255, 255, 255, 0.58) 0%,
+      rgba(245, 232, 217, 0.14) 52%,
+      rgba(176, 144, 118, 0.32) 100%
+    ),
+    url("/textures/cream-fur.jpg");
+  background-size: 100% 100%, 160px 160px;
+  background-position: center, center;
+}
+
+/* Woven cocoa gingham fabric (inspired by the center plush flower) */
+.gingham-cocoa {
+  background-color: #f4e8d8;
+  background-image:
+    radial-gradient(
+      circle at 34% 28%,
+      rgba(255, 252, 247, 0.36) 0%,
+      rgba(255, 252, 247, 0) 48%,
+      rgba(62, 38, 25, 0.32) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(104, 70, 50, 0.54) 0px,
+      rgba(104, 70, 50, 0.54) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(104, 70, 50, 0.54) 0px,
+      rgba(104, 70, 50, 0.54) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(90, 58, 40, 0.08) 0px,
+      rgba(90, 58, 40, 0.08) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Soft beige & cream woven gingham fabric */
+.gingham-beige {
+  background-color: #f7efe5;
+  background-image:
+    radial-gradient(
+      circle at 34% 28%,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(255, 255, 255, 0) 50%,
+      rgba(116, 86, 65, 0.25) 100%
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(181, 148, 120, 0.45) 0px,
+      rgba(181, 148, 120, 0.45) 9px,
+      transparent 9px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(181, 148, 120, 0.45) 0px,
+      rgba(181, 148, 120, 0.45) 9px,
+      transparent 9px,
+      transparent 18px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(142, 108, 84, 0.07) 0px,
+      rgba(142, 108, 84, 0.07) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+}
+
+/* Soft, fuzzy fleece-backed cream card with crisp readable surface */
+.plush-card {
+  position: relative;
+  background-color: rgba(255, 251, 246, 0.92);
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(255, 253, 250, 0.88) 0%,
+      rgba(249, 240, 230, 0.84) 100%
+    ),
+    url("/textures/cream-fur.jpg");
+  background-size: 100% 100%, 240px 240px;
+  border: 1.5px solid rgba(198, 168, 142, 0.55);
+  box-shadow:
+    0 12px 30px -12px rgba(78, 48, 32, 0.18),
+    0 4px 12px -4px rgba(120, 82, 58, 0.12),
+    0 0 0 4px rgba(255, 250, 244, 0.55),
+    inset 0 2px 4px rgba(255, 255, 255, 0.95),
+    inset 0 -4px 10px rgba(177, 142, 115, 0.14);
+  backdrop-filter: blur(6px);
+}
+
+/* Selected hero/featured card with extra fuzzy teddy halo & stitched border */
+.plush-card-fuzzy {
+  position: relative;
+  background-color: #fbf4eb;
+  background-image:
+    linear-gradient(
+      145deg,
+      rgba(255, 251, 246, 0.72) 0%,
+      rgba(245, 231, 216, 0.76) 100%
+    ),
+    url("/textures/cream-fur.jpg");
+  background-size: 100% 100%, 220px 220px;
+  border: 2px solid rgba(182, 148, 120, 0.55);
+  box-shadow:
+    0 16px 36px -14px rgba(74, 45, 30, 0.22),
+    0 0 0 5px rgba(255, 251, 246, 0.65),
+    inset 0 2px 6px rgba(255, 255, 255, 0.9),
+    inset 0 -6px 14px rgba(154, 118, 92, 0.16);
+}
+
+/* Clean, ultra-readable ivory paper surface for writing & reading entries */
+.paper-surface {
+  background-color: rgba(255, 253, 250, 0.96);
+  border: 1.5px solid rgba(206, 179, 155, 0.5);
+  box-shadow:
+    inset 0 2px 6px rgba(145, 110, 84, 0.06),
+    0 4px 14px -6px rgba(78, 48, 32, 0.1);
+}
+
+/* Warm mocha plush button */
+.teddy-btn {
+  background-color: #6c4b39;
+  background-image:
+    linear-gradient(180deg, rgba(255, 244, 232, 0.16) 0%, rgba(48, 28, 18, 0.18) 100%),
+    url("/textures/mocha-fur.jpg");
+  background-size: 100% 100%, 140px 140px;
+  color: #fffbf6;
+  border: 1px solid rgba(82, 52, 36, 0.6);
+  box-shadow:
+    0 6px 16px -6px rgba(72, 44, 28, 0.42),
+    inset 0 1px 2px rgba(255, 245, 235, 0.35),
+    inset 0 -2px 5px rgba(42, 23, 14, 0.35);
+  text-shadow: 0 1px 2px rgba(38, 20, 11, 0.45);
+}
+
+.teddy-btn:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+.teddy-btn:active {
+  transform: translateY(0);
+}
+
+/* Soft gingham ribbon divider */
+.gingham-ribbon {
+  background-color: #efe1d1;
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(130, 92, 68, 0.24) 0px,
+      rgba(130, 92, 68, 0.24) 8px,
+      transparent 8px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(130, 92, 68, 0.24) 0px,
+      rgba(130, 92, 68, 0.24) 8px,
+      transparent 8px,
+      transparent 16px
+    );
+}
+
+/* Glossy 3D cream pearl accent */
+.pearl-bead {
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 32% 28%,
+    #ffffff 0%,
+    #fdf3e7 30%,
+    #e2cab3 70%,
+    #b79579 100%
+  );
+  box-shadow:
+    0 4px 10px rgba(76, 48, 32, 0.24),
+    inset -2px -2px 4px rgba(138, 102, 76, 0.28),
+    inset 1px 1px 2px rgba(255, 255, 255, 0.9);
 }

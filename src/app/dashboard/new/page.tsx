@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { MOOD_OPTIONS } from '@/types/diary'
+import { PlushFlower, PearlBead } from '@/components/PlushDecorations'
 
 export default function NewEntryPage() {
   const [title, setTitle] = useState('')
@@ -50,79 +51,93 @@ export default function NewEntryPage() {
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-900 sticky top-0 z-10">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-sm text-zinc-400 hover:text-white transition">
+    <div className="min-h-screen overflow-x-hidden pb-12">
+      <header className="border-b border-[#DCC7B4]/70 bg-[#FAF2E8]/85 backdrop-blur-md sticky top-0 z-20">
+        <div className="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between">
+          <Link
+            href="/dashboard"
+            className="text-sm font-medium text-[#6C4B39] hover:text-[#3B251B] transition"
+          >
             ← Back
           </Link>
-          <h1 className="text-base font-semibold">New Entry</h1>
+          <h1 className="font-serif text-base font-bold text-[#4B3022]">New Entry</h1>
           <button
             form="new-entry-form"
             type="submit"
             disabled={saving}
-            className="bg-amber-400 hover:bg-amber-300 text-zinc-950 text-sm font-semibold px-4 py-1.5 rounded-lg transition disabled:opacity-50"
+            className="teddy-btn text-sm font-semibold px-4 py-1.5 rounded-full transition disabled:opacity-50"
           >
             {saving ? 'Saving...' : 'Save'}
           </button>
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 sm:py-8">
-        {error && (
-          <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-3 mb-5 text-sm">
-            {error}
+      <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-8">
+        <div className="plush-card-fuzzy rounded-3xl p-5 sm:p-8 relative">
+          <div className="hidden sm:block absolute -top-5 -right-5">
+            <PlushFlower variant="cream-gingham" size="sm" rotate={16} />
           </div>
-        )}
 
-        <form id="new-entry-form" onSubmit={handleSave} className="space-y-6">
-          <p className="text-xs text-zinc-500">
-            {new Date().toLocaleDateString('en-US', {
-              weekday: 'long',
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
-            })}
-          </p>
-
-          <input
-            type="text"
-            value={title}
-            onChange={(e) => setTitle(e.target.value)}
-            required
-            placeholder="Give your entry a title..."
-            className="w-full bg-transparent text-2xl font-bold text-white placeholder-zinc-600 focus:outline-none"
-          />
-
-          <div>
-            <p className="text-xs text-zinc-400 mb-2.5">How are you feeling?</p>
-            <div className="flex flex-wrap gap-2">
-              {MOOD_OPTIONS.map(({ emoji, label }) => (
-                <button
-                  key={emoji}
-                  type="button"
-                  onClick={() => setMood(mood === emoji ? '' : emoji)}
-                  className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm transition ${
-                    mood === emoji
-                      ? 'bg-amber-400/20 text-amber-300 ring-1 ring-amber-400'
-                      : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800'
-                  }`}
-                >
-                  <span className="text-lg">{emoji}</span>
-                  <span>{label}</span>
-                </button>
-              ))}
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 mb-5 text-sm">
+              {error}
             </div>
-          </div>
+          )}
 
-          <textarea
-            value={content}
-            onChange={(e) => setContent(e.target.value)}
-            rows={12}
-            placeholder="Write what happened today..."
-            className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 text-zinc-200 placeholder-zinc-600 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"
-          />
-        </form>
+          <form id="new-entry-form" onSubmit={handleSave} className="space-y-6">
+            <div className="flex items-center justify-between gap-2">
+              <p className="text-xs font-semibold text-[#876552] uppercase tracking-wider">
+                {new Date().toLocaleDateString('en-US', {
+                  weekday: 'long',
+                  month: 'long',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </p>
+              <PearlBead size="sm" />
+            </div>
+
+            <input
+              type="text"
+              value={title}
+              onChange={(e) => setTitle(e.target.value)}
+              required
+              placeholder="Give your entry a title..."
+              className="w-full paper-surface rounded-2xl px-4 py-3 font-serif text-xl sm:text-2xl font-bold text-[#3B251B] placeholder-[#B69F8E] focus:outline-none focus:ring-2 focus:ring-[#A88267]"
+            />
+
+            <div>
+              <p className="text-xs font-semibold text-[#785A49] mb-2.5">
+                How are you feeling?
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {MOOD_OPTIONS.map(({ emoji, label }) => (
+                  <button
+                    key={emoji}
+                    type="button"
+                    onClick={() => setMood(mood === emoji ? '' : emoji)}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition ${
+                      mood === emoji
+                        ? 'teddy-btn font-semibold'
+                        : 'bg-[#FAF2E8] text-[#5F4233] border border-[#DFC9B4] hover:bg-[#EFE0CF]'
+                    }`}
+                  >
+                    <span className="text-base">{emoji}</span>
+                    <span>{label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <textarea
+              value={content}
+              onChange={(e) => setContent(e.target.value)}
+              rows={12}
+              placeholder="Write what happened today..."
+              className="w-full paper-surface rounded-2xl p-4 sm:p-5 text-[#3B251B] placeholder-[#B69F8E] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#A88267] resize-y"
+            />
+          </form>
+        </div>
       </main>
     </div>
   )

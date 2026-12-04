@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { DiaryEntry, MOOD_OPTIONS } from '@/types/diary'
+import { PlushFlower, PearlBead } from '@/components/PlushDecorations'
 
 export default function EntryDetailPage() {
   const params = useParams<{ id: string }>()
@@ -99,28 +100,36 @@ export default function EntryDetailPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-400">
-        Loading entry...
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="plush-card rounded-3xl px-7 py-5 flex items-center gap-3 text-[#5C3D2E] font-medium">
+          <PlushFlower variant="mocha-cream" size="sm" />
+          <span>Loading entry...</span>
+        </div>
       </div>
     )
   }
 
   if (!entry) {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center bg-zinc-950 text-zinc-300 px-4">
-        <p className="mb-4">{error || 'Entry not found.'}</p>
-        <Link href="/dashboard" className="text-amber-400 hover:underline text-sm">
-          ← Back to Dashboard
-        </Link>
+      <div className="min-h-screen flex flex-col items-center justify-center px-4">
+        <div className="plush-card-fuzzy rounded-3xl p-8 text-center">
+          <p className="text-[#4B3022] font-medium mb-4">{error || 'Entry not found.'}</p>
+          <Link href="/dashboard" className="text-[#6C4B39] font-semibold hover:underline text-sm">
+            ← Back to Dashboard
+          </Link>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-900 sticky top-0 z-10">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/dashboard" className="text-sm text-zinc-400 hover:text-white transition">
+    <div className="min-h-screen overflow-x-hidden pb-12">
+      <header className="border-b border-[#DCC7B4]/70 bg-[#FAF2E8]/85 backdrop-blur-md sticky top-0 z-20">
+        <div className="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between">
+          <Link
+            href="/dashboard"
+            className="text-sm font-medium text-[#6C4B39] hover:text-[#3B251B] transition"
+          >
             ← Back
           </Link>
 
@@ -134,7 +143,7 @@ export default function EntryDetailPage() {
                   setContent(entry.content ?? '')
                   setMood(entry.mood ?? '')
                 }}
-                className="text-sm text-zinc-400 hover:text-white transition"
+                className="text-sm text-[#7E5D4B] hover:text-[#3B251B] transition"
               >
                 Cancel
               </button>
@@ -142,24 +151,24 @@ export default function EntryDetailPage() {
                 form="edit-entry-form"
                 type="submit"
                 disabled={saving}
-                className="bg-amber-400 hover:bg-amber-300 text-zinc-950 text-sm font-semibold px-4 py-1.5 rounded-lg transition disabled:opacity-50"
+                className="teddy-btn text-sm font-semibold px-4 py-1.5 rounded-full transition disabled:opacity-50"
               >
                 {saving ? 'Saving...' : 'Save'}
               </button>
             </div>
           ) : (
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-3">
               <button
                 type="button"
                 onClick={() => setIsEditing(true)}
-                className="text-sm text-zinc-300 hover:text-amber-400 transition"
+                className="text-sm font-medium text-[#5F4233] hover:text-[#3B251B] bg-[#F2E5D6] hover:bg-[#E8D5C1] border border-[#D4BCA6] px-3 py-1.5 rounded-full transition"
               >
                 ✏️ Edit
               </button>
               <button
                 type="button"
                 onClick={handleDelete}
-                className="text-sm text-red-400 hover:text-red-300 transition"
+                className="text-sm font-medium text-red-700 hover:text-red-800 bg-red-50 hover:bg-red-100 border border-red-200 px-3 py-1.5 rounded-full transition"
               >
                 🗑️ Delete
               </button>
@@ -168,77 +177,92 @@ export default function EntryDetailPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 sm:py-8">
-        {error && (
-          <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-3 mb-5 text-sm">
-            {error}
+      <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-8">
+        <div className="plush-card-fuzzy rounded-3xl p-5 sm:p-8 relative">
+          <div className="hidden sm:block absolute -top-5 -right-5">
+            <PlushFlower variant="gingham-mocha" size="sm" rotate={-12} />
           </div>
-        )}
 
-        {isEditing ? (
-          <form id="edit-entry-form" onSubmit={handleUpdate} className="space-y-6">
-            <input
-              type="text"
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              required
-              className="w-full bg-transparent text-2xl font-bold text-white placeholder-zinc-600 focus:outline-none"
-            />
+          {error && (
+            <div className="bg-red-50 border border-red-200 text-red-700 rounded-xl p-3 mb-5 text-sm">
+              {error}
+            </div>
+          )}
 
-            <div>
-              <p className="text-xs text-zinc-400 mb-2.5">Mood</p>
-              <div className="flex flex-wrap gap-2">
-                {MOOD_OPTIONS.map(({ emoji, label }) => (
-                  <button
-                    key={emoji}
-                    type="button"
-                    onClick={() => setMood(mood === emoji ? '' : emoji)}
-                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-sm transition ${
-                      mood === emoji
-                        ? 'bg-amber-400/20 text-amber-300 ring-1 ring-amber-400'
-                        : 'bg-zinc-900 text-zinc-300 border border-zinc-800 hover:bg-zinc-800'
-                    }`}
-                  >
-                    <span className="text-lg">{emoji}</span>
-                    <span>{label}</span>
-                  </button>
-                ))}
+          {isEditing ? (
+            <form id="edit-entry-form" onSubmit={handleUpdate} className="space-y-6">
+              <input
+                type="text"
+                value={title}
+                onChange={(e) => setTitle(e.target.value)}
+                required
+                className="w-full paper-surface rounded-2xl px-4 py-3 font-serif text-xl sm:text-2xl font-bold text-[#3B251B] placeholder-[#B69F8E] focus:outline-none focus:ring-2 focus:ring-[#A88267]"
+              />
+
+              <div>
+                <p className="text-xs font-semibold text-[#785A49] mb-2.5">Mood</p>
+                <div className="flex flex-wrap gap-2">
+                  {MOOD_OPTIONS.map(({ emoji, label }) => (
+                    <button
+                      key={emoji}
+                      type="button"
+                      onClick={() => setMood(mood === emoji ? '' : emoji)}
+                      className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm transition ${
+                        mood === emoji
+                          ? 'teddy-btn font-semibold'
+                          : 'bg-[#FAF2E8] text-[#5F4233] border border-[#DFC9B4] hover:bg-[#EFE0CF]'
+                      }`}
+                    >
+                      <span className="text-base">{emoji}</span>
+                      <span>{label}</span>
+                    </button>
+                  ))}
+                </div>
               </div>
-            </div>
 
-            <textarea
-              value={content}
-              onChange={(e) => setContent(e.target.value)}
-              rows={12}
-              placeholder="Write your thoughts..."
-              className="w-full bg-zinc-900/50 border border-zinc-800 rounded-2xl p-4 text-zinc-200 placeholder-zinc-600 leading-relaxed focus:outline-none focus:border-amber-400 resize-y"
-            />
-          </form>
-        ) : (
-          <article className="space-y-6">
-            <p className="text-xs text-zinc-500">
-              {new Date(entry.created_at).toLocaleString('en-US', {
-                weekday: 'long',
-                month: 'long',
-                day: 'numeric',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit',
-              })}
-            </p>
+              <textarea
+                value={content}
+                onChange={(e) => setContent(e.target.value)}
+                rows={12}
+                placeholder="Write your thoughts..."
+                className="w-full paper-surface rounded-2xl p-4 sm:p-5 text-[#3B251B] placeholder-[#B69F8E] leading-relaxed focus:outline-none focus:ring-2 focus:ring-[#A88267] resize-y"
+              />
+            </form>
+          ) : (
+            <article className="space-y-5">
+              <div className="flex items-center justify-between gap-3">
+                <p className="text-xs font-semibold text-[#876552] uppercase tracking-wider">
+                  {new Date(entry.created_at).toLocaleString('en-US', {
+                    weekday: 'long',
+                    month: 'long',
+                    day: 'numeric',
+                    year: 'numeric',
+                    hour: 'numeric',
+                    minute: '2-digit',
+                  })}
+                </p>
+                <PearlBead size="sm" />
+              </div>
 
-            <div className="flex items-center gap-3">
-              {entry.mood && <span className="text-3xl">{entry.mood}</span>}
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">{entry.title}</h2>
-            </div>
+              <div className="gingham-ribbon h-1.5 w-24 rounded-full opacity-80" />
 
-            <div className="bg-zinc-900/40 border border-zinc-800/80 rounded-2xl p-5 sm:p-6 text-zinc-200 leading-relaxed whitespace-pre-wrap">
-              {entry.content || (
-                <span className="text-zinc-500 italic">No details written for this entry.</span>
-              )}
-            </div>
-          </article>
-        )}
+              <div className="flex items-center gap-3">
+                {entry.mood && <span className="text-3xl">{entry.mood}</span>}
+                <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B251B]">
+                  {entry.title}
+                </h2>
+              </div>
+
+              <div className="paper-surface rounded-2xl p-5 sm:p-6 text-[#3B251B] leading-relaxed whitespace-pre-wrap min-h-[160px]">
+                {entry.content || (
+                  <span className="text-[#9E8472] italic">
+                    No details written for this entry.
+                  </span>
+                )}
+              </div>
+            </article>
+          )}
+        </div>
       </main>
     </div>
   )

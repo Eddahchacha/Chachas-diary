@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { useRouter } from 'next/navigation'
 import { supabase } from '@/lib/supabase'
 import { DiaryEntry, MOOD_OPTIONS } from '@/types/diary'
+import { PlushFlower, PearlBead } from '@/components/PlushDecorations'
 
 export default function DashboardPage() {
   const [entries, setEntries] = useState<DiaryEntry[]>([])
@@ -70,25 +71,35 @@ export default function DashboardPage() {
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-zinc-950 text-zinc-400">
-        Loading your diary...
+      <div className="min-h-screen flex items-center justify-center px-4">
+        <div className="plush-card rounded-3xl px-7 py-5 flex items-center gap-3 text-[#5C3D2E] font-medium">
+          <PlushFlower variant="cream-gingham" size="sm" />
+          <span>Loading your diary...</span>
+        </div>
       </div>
     )
   }
 
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100">
-      <header className="border-b border-zinc-800 bg-zinc-900/90 backdrop-blur sticky top-0 z-10">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <span className="text-2xl">📔</span>
-            <h1 className="text-lg font-bold text-amber-400">Chacha&apos;s Diary</h1>
+    <div className="min-h-screen overflow-x-hidden pb-12">
+      {/* Cozy Cream Fleece Top Navigation */}
+      <header className="border-b border-[#DCC7B4]/70 bg-[#FAF2E8]/85 backdrop-blur-md sticky top-0 z-20 shadow-[0_4px_16px_-8px_rgba(78,48,32,0.18)]">
+        <div className="max-w-2xl mx-auto px-4 py-3.5 flex items-center justify-between gap-3">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="w-8 h-8 rounded-full fur-mocha flex items-center justify-center shadow-sm shrink-0">
+              <span className="text-sm">🧸</span>
+            </div>
+            <h1 className="font-serif text-lg sm:text-xl font-bold text-[#4B3022] truncate">
+              Chacha&apos;s Diary
+            </h1>
           </div>
-          <div className="flex items-center gap-4">
-            <span className="hidden sm:inline text-xs text-zinc-500">{userEmail}</span>
+          <div className="flex items-center gap-3 shrink-0">
+            <span className="hidden sm:inline text-xs text-[#846452] truncate max-w-[180px]">
+              {userEmail}
+            </span>
             <button
               onClick={handleSignOut}
-              className="text-sm text-zinc-400 hover:text-white transition"
+              className="text-xs sm:text-sm font-medium text-[#6C4B39] hover:text-[#3B251B] bg-[#F2E5D6] hover:bg-[#E8D5C1] border border-[#D4BCA6] px-3 py-1.5 rounded-full transition"
             >
               Sign out
             </button>
@@ -96,45 +107,70 @@ export default function DashboardPage() {
         </div>
       </header>
 
-      <main className="max-w-2xl mx-auto px-4 py-6 sm:py-8 space-y-6">
-        <div className="flex items-center justify-between gap-4">
-          <div>
-            <p className="text-xs text-zinc-500 uppercase tracking-wider">
+      <main className="max-w-2xl mx-auto px-4 pt-6 sm:pt-8 space-y-6">
+        {/* Plush Hero Card with Teddy-Fur & Gingham Flowers */}
+        <section className="plush-card-fuzzy rounded-3xl p-5 sm:p-7 relative overflow-hidden">
+          <div className="absolute -top-4 -right-3 sm:top-2 sm:right-3 opacity-95">
+            <PlushFlower variant="gingham-mocha" size="md" rotate={14} />
+          </div>
+          <div className="hidden sm:block absolute bottom-2 right-24 opacity-90">
+            <PlushFlower variant="cream-gingham" size="sm" rotate={-16} />
+          </div>
+          <div className="hidden sm:block absolute top-4 right-28">
+            <PearlBead size="sm" />
+          </div>
+          <div className="hidden sm:block absolute bottom-4 right-4">
+            <PearlBead size="md" />
+          </div>
+
+          <div className="relative z-10 pr-16 sm:pr-32">
+            <div className="gingham-ribbon h-2 w-20 rounded-full mb-3 opacity-85" />
+            <p className="text-xs font-semibold text-[#876552] uppercase tracking-wider">
               {new Date().toLocaleDateString('en-US', {
                 weekday: 'long',
                 month: 'long',
                 day: 'numeric',
               })}
             </p>
-            <h2 className="text-2xl font-bold mt-1">Your Entries</h2>
-          </div>
+            <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#3B251B] mt-1">
+              Your Cozy Journal
+            </h2>
+            <p className="text-sm text-[#6E5040] mt-1">
+              {entries.length === 0
+                ? 'Save your first memory on soft cream pages.'
+                : `${entries.length} ${entries.length === 1 ? 'memory' : 'memories'} tucked safely in the cloud.`}
+            </p>
 
-          <Link
-            href="/dashboard/new"
-            className="bg-amber-400 hover:bg-amber-300 text-zinc-950 font-semibold text-sm px-4 py-2.5 rounded-xl transition shrink-0"
-          >
-            + New Entry
-          </Link>
-        </div>
+            <div className="mt-4">
+              <Link
+                href="/dashboard/new"
+                className="inline-flex items-center gap-2 teddy-btn font-semibold text-sm px-5 py-2.5 rounded-2xl transition"
+              >
+                <span>✏️</span>
+                <span>+ New Entry</span>
+              </Link>
+            </div>
+          </div>
+        </section>
 
         {/* Search + Mood Filter */}
-        <div className="space-y-3">
+        <section className="plush-card rounded-3xl p-4 sm:p-5 space-y-3">
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search entries by title or content..."
-            className="w-full bg-zinc-900 border border-zinc-800 rounded-xl px-4 py-2.5 text-sm text-white placeholder-zinc-500 focus:outline-none focus:border-amber-400"
+            placeholder="🔍 Search entries by title or thought..."
+            className="w-full paper-surface rounded-xl px-4 py-2.5 text-sm text-[#3B251B] placeholder-[#A78D7B] focus:outline-none focus:ring-2 focus:ring-[#A88267]"
           />
 
           <div className="flex items-center gap-2 overflow-x-auto pb-1">
             <button
               type="button"
               onClick={() => setSelectedMood('')}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium transition shrink-0 ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition shrink-0 ${
                 selectedMood === ''
-                  ? 'bg-amber-400 text-zinc-950'
-                  : 'bg-zinc-900 text-zinc-400 hover:text-white border border-zinc-800'
+                  ? 'teddy-btn'
+                  : 'bg-[#FAF2E8] text-[#6C4B39] hover:bg-[#EFE0CF] border border-[#DFC9B4]'
               }`}
             >
               All ({entries.length})
@@ -145,53 +181,77 @@ export default function DashboardPage() {
                 type="button"
                 onClick={() => setSelectedMood(selectedMood === emoji ? '' : emoji)}
                 title={label}
-                className={`px-2.5 py-1 rounded-lg text-base transition shrink-0 ${
+                className={`px-3 py-1 rounded-full text-base transition shrink-0 ${
                   selectedMood === emoji
-                    ? 'bg-amber-400/20 ring-1 ring-amber-400'
-                    : 'bg-zinc-900 hover:bg-zinc-800 border border-zinc-800'
+                    ? 'bg-[#6C4B39] text-white ring-2 ring-[#C5A287] shadow-sm'
+                    : 'bg-[#FAF2E8] hover:bg-[#EFE0CF] border border-[#DFC9B4]'
                 }`}
               >
                 {emoji}
               </button>
             ))}
           </div>
-        </div>
+        </section>
 
         {error && (
-          <div className="bg-red-500/10 border border-red-500/30 text-red-400 rounded-xl p-4 text-sm">
+          <div className="bg-red-50 border border-red-200 text-red-700 rounded-2xl p-4 text-sm">
             {error}
           </div>
         )}
 
         {/* Entries List */}
         {filteredEntries.length === 0 ? (
-          <div className="text-center py-16 bg-zinc-900/50 border border-zinc-800/80 rounded-2xl">
-            <div className="text-4xl mb-3">📝</div>
-            <p className="text-zinc-300 font-medium">
+          <div className="plush-card-fuzzy rounded-3xl text-center py-14 px-6 relative">
+            <div className="flex items-center justify-center gap-3 mb-4">
+              <PearlBead size="sm" />
+              <PlushFlower variant="mocha-cream" size="md" rotate={-8} />
+              <PearlBead size="sm" />
+            </div>
+            <p className="font-serif text-lg text-[#4B3022] font-semibold">
               {entries.length === 0 ? 'No diary entries yet' : 'No matching entries found'}
             </p>
-            <p className="text-zinc-500 text-sm mt-1">
+            <p className="text-[#7E5D4B] text-sm mt-1">
               {entries.length === 0
-                ? 'Tap "+ New Entry" to write your first thought.'
+                ? 'Tap "+ New Entry" above to write your first thought.'
                 : 'Try clearing your search or mood filter.'}
             </p>
           </div>
         ) : (
-          <div className="space-y-3">
-            {filteredEntries.map((entry) => (
+          <div className="space-y-3.5">
+            {filteredEntries.map((entry, idx) => (
               <Link
                 key={entry.id}
                 href={`/dashboard/entry/${entry.id}`}
-                className="block bg-zinc-900 hover:bg-zinc-800/80 border border-zinc-800 hover:border-amber-400/40 rounded-2xl p-5 transition"
+                className="block plush-card rounded-3xl p-5 hover:-translate-y-0.5 hover:border-[#B68F72] transition group relative"
               >
-                <div className="flex items-center gap-2 mb-1.5">
-                  {entry.mood && <span className="text-xl">{entry.mood}</span>}
-                  <h3 className="font-semibold text-white truncate">{entry.title}</h3>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 mb-1.5">
+                      {entry.mood && <span className="text-xl">{entry.mood}</span>}
+                      <h3 className="font-serif font-bold text-lg text-[#3B251B] group-hover:text-[#6C4B39] truncate transition">
+                        {entry.title}
+                      </h3>
+                    </div>
+                    {entry.content && (
+                      <p className="text-[#694B3B] text-sm line-clamp-2 leading-relaxed">
+                        {entry.content}
+                      </p>
+                    )}
+                    <div className="flex items-center gap-2 mt-3">
+                      <PearlBead size="sm" />
+                      <p className="text-[#947561] text-xs font-medium">
+                        {formatDate(entry.created_at)}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Subtle decorative flower badge on every 3rd card */}
+                  {idx % 3 === 0 && (
+                    <div className="hidden sm:block opacity-85 shrink-0">
+                      <PlushFlower variant="beige-gingham" size="sm" rotate={10} />
+                    </div>
+                  )}
                 </div>
-                {entry.content && (
-                  <p className="text-zinc-400 text-sm line-clamp-2">{entry.content}</p>
-                )}
-                <p className="text-zinc-600 text-xs mt-3">{formatDate(entry.created_at)}</p>
               </Link>
             ))}
           </div>
