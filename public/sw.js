@@ -1,10 +1,12 @@
-const CACHE_NAME = 'chachas-diary-v1'
+const CACHE_NAME = 'chachas-diary-v2'
+const OFFLINE_URL = '/offline.html'
 
 self.addEventListener('install', (event) => {
   self.skipWaiting()
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) =>
       cache.addAll([
+        OFFLINE_URL,
         '/manifest.json',
         '/icons/icon-192.png',
         '/icons/icon-512.png',
@@ -32,9 +34,18 @@ self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
 
+  if (request.mode === 'navigate') {
+    event.respondWith(
+      fetch(request).catch(() => caches.match(OFFLINE_URL))
+    )
+    return
+  }
+
   const url = new URL(request.url)
-  // Always fetch live data from network for Supabase and Next.js pages
-  if (url.origin !== self.location.origin || !url.pathname.match(/\.(png|jpg|jpeg|svg|json)$/)) {
+  if (
+    url.origin !== self.location.origin ||
+    !url.pathname.match(/\.(png|jpg|jpeg|svg|json|html)$/)
+  ) {
     return
   }
 

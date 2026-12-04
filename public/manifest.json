@@ -2,13 +2,36 @@
   "id": "/",
   "name": "Chacha's Diary",
   "short_name": "Chacha's Diary",
-  "description": "Your cozy cloud diary for moods, photos, and daily thoughts",
+  "description": "Your personal cozy cloud diary for moods, photos, and daily thoughts.",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "/dashboard",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait",
+  "display_override": ["standalone", "minimal-ui"],
+  "orientation": "portrait-primary",
   "background_color": "#f6ede2",
   "theme_color": "#6c4b39",
+  "categories": ["lifestyle", "productivity"],
+  "prefer_related_applications": false,
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  },
+  "shortcuts": [
+    {
+      "name": "New Diary Entry",
+      "short_name": "New Entry",
+      "description": "Write a new entry in Chacha's Diary",
+      "url": "/dashboard/new",
+      "icons": [
+        {
+          "src": "/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
   "icons": [
     {
       "src": "/icons/icon-192.png",

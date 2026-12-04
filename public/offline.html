@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Chacha's Diary — Offline</title>
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+        background-color: #f6ede2;
+        color: #3b251b;
+        font-family: system-ui, -apple-system, sans-serif;
+      }
+      .card {
+        max-width: 380px;
+        width: 100%;
+        background: #fffbf6;
+        border: 1.5px solid #d5bca4;
+        border-radius: 24px;
+        padding: 28px 24px;
+        text-align: center;
+        box-shadow: 0 12px 28px -10px rgba(78, 48, 32, 0.2);
+      }
+      h1 {
+        margin: 8px 0 8px;
+        font-size: 22px;
+        color: #4b3022;
+      }
+      p {
+        margin: 0 0 18px;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #785a49;
+      }
+      button {
+        background: #6c4b39;
+        color: #fffbf6;
+        border: none;
+        border-radius: 999px;
+        padding: 10px 20px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div style="font-size: 40px">🧸</div>
+      <h1>You&apos;re offline</h1>
+      <p>
+        Chacha&apos;s Diary needs an internet connection to sync your cloud
+        entries. Reconnect and try again.
+      </p>
+      <button onclick="window.location.reload()">Try Again</button>
+    </div>
+  </body>
+</html>
